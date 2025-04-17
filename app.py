@@ -1,6 +1,11 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 
 app = Flask(__name__)
 CORS(app)
@@ -32,6 +37,10 @@ chocolates = [
 @app.route('/chocolates', methods=['GET'])
 def get_chocolates():
     return jsonify(chocolates)
+
+@app.route('/seconddeveloperchanges', methods=['GET'])
+def second_dev():
+    return "Hello, it is second dev"
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=80)
